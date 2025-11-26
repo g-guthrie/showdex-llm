@@ -1,0 +1,392 @@
+/**
+ * @file `LLMExportPanel.module.scss`
+ * @description Styles for the LLM Export Panel component.
+ * @since 1.3.0
+ */
+
+@use 'sass:color';
+@use 'config/colors';
+@use 'functions/color' as *;
+@use 'mixins/spacing';
+@use 'mixins/transition';
+
+$panel-padding: 12px;
+$header-height: 40px;
+
+.container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background-color: rgba(colors.$black, 0.4);
+  border-radius: 8px;
+  margin-bottom: 12px;
+  overflow: hidden;
+  border: 2px solid rgba(colors.$blue, 0.3);
+  box-shadow: 0 4px 12px rgba(colors.$black, 0.3);
+
+  &.light {
+    background-color: rgba(colors.$white, 0.6);
+    border-color: rgba(colors.$blue, 0.2);
+    box-shadow: 0 4px 12px rgba(colors.$black, 0.1);
+  }
+
+  &.collapsed {
+    .content {
+      display: none;
+    }
+
+    .collapseIcon {
+      transform: rotate(-90deg);
+    }
+  }
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: $header-height;
+  padding: 8px $panel-padding;
+  background: linear-gradient(135deg, rgba(colors.$blue, 0.2), rgba(colors.$pink, 0.15));
+  border-bottom: 1px solid rgba(colors.$white, 0.1);
+  cursor: pointer;
+  user-select: none;
+  @include transition.apply(background-color);
+
+  &:hover {
+    background: linear-gradient(135deg, rgba(colors.$blue, 0.25), rgba(colors.$pink, 0.2));
+  }
+
+  .light & {
+    background: linear-gradient(135deg, rgba(colors.$blue, 0.1), rgba(colors.$pink, 0.08));
+    border-bottom-color: rgba(colors.$black, 0.1);
+
+    &:hover {
+      background: linear-gradient(135deg, rgba(colors.$blue, 0.15), rgba(colors.$pink, 0.12));
+    }
+  }
+}
+
+.headerLeft {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.collapseIcon {
+  font-size: 12px;
+  color: rgba(colors.$white, 0.6);
+  @include transition.apply(transform);
+
+  .light & {
+    color: rgba(colors.$black, 0.5);
+  }
+}
+
+.title {
+  font-family: 'Work Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: rgba(colors.$white, 0.95);
+  display: flex;
+  align-items: center;
+
+  .light & {
+    color: rgba(colors.$black, 0.85);
+  }
+}
+
+.subtitle {
+  font-family: 'Fira Code', monospace;
+  font-size: 11px;
+  color: rgba(colors.$white, 0.5);
+  padding: 2px 8px;
+  background-color: rgba(colors.$white, 0.08);
+  border-radius: 4px;
+
+  .light & {
+    color: rgba(colors.$black, 0.45);
+    background-color: rgba(colors.$black, 0.06);
+  }
+}
+
+.updateBadge {
+  font-family: 'Fira Code', monospace;
+  font-size: 10px;
+  color: rgba(colors.$green, 0.9);
+  padding: 2px 6px;
+  background-color: rgba(colors.$green, 0.15);
+  border-radius: 3px;
+  border: 1px solid rgba(colors.$green, 0.3);
+
+  .light & {
+    color: rgba(colors.$green, 0.95);
+    background-color: rgba(colors.$green, 0.1);
+  }
+}
+
+.headerRight {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.refreshButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  background-color: rgba(colors.$white, 0.1);
+  border: 1px solid rgba(colors.$white, 0.2);
+  color: rgba(colors.$white, 0.7);
+  cursor: pointer;
+  @include transition.apply(background-color, border-color, color, transform);
+
+  &:hover:not(:disabled) {
+    background-color: rgba(colors.$white, 0.15);
+    border-color: rgba(colors.$white, 0.3);
+    color: rgba(colors.$white, 0.95);
+    transform: rotate(180deg);
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.95) rotate(180deg);
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .light & {
+    background-color: rgba(colors.$black, 0.08);
+    border-color: rgba(colors.$black, 0.15);
+    color: rgba(colors.$black, 0.6);
+
+    &:hover:not(:disabled) {
+      background-color: rgba(colors.$black, 0.12);
+      border-color: rgba(colors.$black, 0.25);
+      color: rgba(colors.$black, 0.85);
+    }
+  }
+}
+
+.refreshIcon {
+  font-size: 12px;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.updateIndicator {
+  font-family: 'Fira Code', monospace;
+  font-size: 10px;
+  font-weight: 600;
+  color: rgba(colors.$green, 0.95);
+  padding: 3px 8px;
+  background-color: rgba(colors.$green, 0.2);
+  border-radius: 4px;
+  border: 1px solid rgba(colors.$green, 0.4);
+  animation: pulse 0.5s ease-in-out;
+  @include transition.apply(opacity);
+
+  &.hidden {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .light & {
+    color: rgba(colors.$green, 1);
+    background-color: rgba(colors.$green, 0.15);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  padding: $panel-padding;
+  gap: 10px;
+}
+
+.statusBar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 12px;
+  background-color: rgba(colors.$white, 0.03);
+  border-radius: 6px;
+  border: 1px solid rgba(colors.$white, 0.08);
+  flex-wrap: wrap;
+
+  .light & {
+    background-color: rgba(colors.$black, 0.02);
+    border-color: rgba(colors.$black, 0.06);
+  }
+}
+
+.statusItem {
+  font-family: 'Fira Code', monospace;
+  font-size: 10px;
+  color: rgba(colors.$white, 0.6);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+
+  i {
+    font-size: 11px;
+    color: rgba(colors.$white, 0.4);
+  }
+
+  .light & {
+    color: rgba(colors.$black, 0.55);
+
+    i {
+      color: rgba(colors.$black, 0.35);
+    }
+  }
+}
+
+.boxesGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+
+  @media (max-width: 700px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.combinedBox {
+  margin-bottom: 10px;
+}
+
+.debugSection {
+  margin-top: 8px;
+  padding: 10px;
+  background-color: rgba(colors.$orange, 0.08);
+  border: 1px solid rgba(colors.$orange, 0.25);
+  border-radius: 6px;
+}
+
+.debugTitle {
+  font-family: 'Work Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: rgba(colors.$orange, 0.9);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.debugSubtitle {
+  font-size: 9px;
+  font-weight: 400;
+  color: rgba(colors.$orange, 0.6);
+  text-transform: none;
+}
+
+.debugDetails {
+  margin-bottom: 10px;
+
+  summary {
+    font-family: 'Fira Code', monospace;
+    font-size: 10px;
+    color: rgba(colors.$orange, 0.7);
+    cursor: pointer;
+    padding: 4px 8px;
+    background-color: rgba(colors.$orange, 0.1);
+    border-radius: 4px;
+    user-select: none;
+
+    &:hover {
+      background-color: rgba(colors.$orange, 0.15);
+    }
+  }
+}
+
+.debugInfo {
+  font-family: 'Fira Code', monospace;
+  font-size: 9px;
+  line-height: 1.5;
+  color: rgba(colors.$white, 0.75);
+  white-space: pre-wrap;
+  max-height: 300px;
+  overflow-y: auto;
+  padding: 8px;
+  margin-top: 8px;
+  background-color: rgba(colors.$black, 0.3);
+  border-radius: 4px;
+
+  .light & {
+    color: rgba(colors.$black, 0.65);
+    background-color: rgba(colors.$black, 0.05);
+  }
+}
+
+.debugQuickInfo {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 6px;
+  font-family: 'Fira Code', monospace;
+  font-size: 10px;
+
+  div {
+    padding: 4px 8px;
+    background-color: rgba(colors.$black, 0.2);
+    border-radius: 3px;
+    color: rgba(colors.$white, 0.7);
+
+    strong {
+      color: rgba(colors.$orange, 0.8);
+      margin-right: 4px;
+    }
+
+    .light & {
+      background-color: rgba(colors.$black, 0.06);
+      color: rgba(colors.$black, 0.6);
+
+      strong {
+        color: rgba(colors.$orange, 0.9);
+      }
+    }
+  }
+}
+
+.errorBanner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background-color: rgba(colors.$red, 0.15);
+  border: 1px solid rgba(colors.$red, 0.35);
+  border-radius: 6px;
+  color: rgba(colors.$red, 0.95);
+  font-family: 'Work Sans', sans-serif;
+  font-size: 12px;
+}
+
+.errorIcon {
+  font-size: 16px;
+}

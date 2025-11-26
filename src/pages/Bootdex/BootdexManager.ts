@@ -16,6 +16,7 @@ export interface BootdexManagerBootstrappers {
   calcdex: CalcdexBootstrappableLike;
   hellodex: BootdexBootstrappableLike;
   honkdex: HonkdexBootstrappableLike;
+  llmdex: BootdexBootstrappableLike;
   notedex: NotedexBootstrappableLike;
 }
 
@@ -28,6 +29,7 @@ export class BootdexManager {
     calcdex: null,
     hellodex: null,
     honkdex: null,
+    llmdex: null,
     notedex: null,
   };
 
@@ -191,6 +193,24 @@ export class BootdexManager {
     }
 
     new (this.named('honkdex'))(instanceId).destroy();
+  }
+
+  /**
+   * Opens the existing LLMdex tab or creates a new one.
+   *
+   * @since 1.3.0
+   */
+  public static openLLMdex(): void {
+    new (this.named('llmdex'))().open();
+  }
+
+  /**
+   * Closes the existing LLMdex tab.
+   *
+   * @since 1.3.0
+   */
+  public static closeLLMdex(): void {
+    new (this.named('llmdex'))().close();
   }
 
   /**

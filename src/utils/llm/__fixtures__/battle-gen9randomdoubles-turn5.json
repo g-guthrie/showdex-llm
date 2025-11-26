@@ -1,0 +1,226 @@
+{
+  "description": "Gen 9 Random Doubles Battle at Turn 5 - Rain from Kyogre's Drizzle, Gothitelle trapped with Encore, Terastallized Minun",
+  "expectedOutput": {
+    "weather": "Rain",
+    "weatherSource": "Ability",
+    "playerRemaining": 5,
+    "opponentRemaining": 4,
+    "minunTera": "Flying",
+    "minunTrapped": true,
+    "meowsticMaybeTrapped": true,
+    "gothitelleEncore": true
+  },
+  "battle": {
+    "id": "battle-gen9randomdoublesbattle-2488232516",
+    "turn": 5,
+    "weather": "raindance",
+    "sides": [
+      {
+        "name": "spectre99",
+        "pokemon": [
+          {
+            "ident": "p1: Delibird",
+            "speciesForme": "Delibird",
+            "level": 100,
+            "hp": 0,
+            "maxhp": 252,
+            "status": "",
+            "boosts": {},
+            "ability": "",
+            "item": "",
+            "moves": [],
+            "volatiles": {}
+          },
+          {
+            "ident": "p1: Meowstic",
+            "speciesForme": "Meowstic-F",
+            "level": 89,
+            "hp": 106,
+            "maxhp": 277,
+            "status": "",
+            "boosts": {},
+            "ability": "",
+            "item": "Life Orb",
+            "moves": [],
+            "volatiles": {}
+          },
+          {
+            "ident": "p1: Minun",
+            "speciesForme": "Minun",
+            "level": 91,
+            "hp": 180,
+            "maxhp": 257,
+            "status": "",
+            "boosts": {},
+            "ability": "",
+            "item": "",
+            "moves": [],
+            "volatiles": {
+              "itemremoved": ["itemremoved"]
+            }
+          }
+        ]
+      },
+      {
+        "name": "TheFuckingGhost",
+        "pokemon": [
+          {
+            "ident": "p2: Maushold",
+            "speciesForme": "Maushold-Four",
+            "level": 79,
+            "hp": 100,
+            "maxhp": 100,
+            "status": "",
+            "boosts": {},
+            "ability": "",
+            "item": "",
+            "moves": [],
+            "volatiles": {}
+          },
+          {
+            "ident": "p2: Kyogre",
+            "speciesForme": "Kyogre",
+            "level": 65,
+            "hp": 100,
+            "maxhp": 100,
+            "status": "",
+            "boosts": {},
+            "ability": "Drizzle",
+            "item": "",
+            "moves": [],
+            "volatiles": {}
+          },
+          {
+            "ident": "p2: Gothitelle",
+            "speciesForme": "Gothitelle",
+            "level": 90,
+            "hp": 65,
+            "maxhp": 100,
+            "status": "",
+            "boosts": {},
+            "ability": "",
+            "item": "",
+            "moves": [],
+            "volatiles": {
+              "itemremoved": ["itemremoved"],
+              "encore": ["encore"]
+            }
+          },
+          {
+            "ident": "p2: Ting-Lu",
+            "speciesForme": "Ting-Lu",
+            "level": 82,
+            "hp": 100,
+            "maxhp": 100,
+            "status": "",
+            "boosts": {},
+            "ability": "Vessel of Ruin",
+            "item": "",
+            "moves": [],
+            "volatiles": {}
+          }
+        ]
+      }
+    ]
+  },
+  "request": {
+    "active": [
+      {
+        "moves": [
+          {"move": "Thunderbolt", "id": "thunderbolt", "pp": 24, "maxpp": 24, "target": "normal", "disabled": false},
+          {"move": "Encore", "id": "encore", "pp": 7, "maxpp": 8, "target": "normal", "disabled": false},
+          {"move": "Super Fang", "id": "superfang", "pp": 16, "maxpp": 16, "target": "normal", "disabled": false},
+          {"move": "Nuzzle", "id": "nuzzle", "pp": 32, "maxpp": 32, "target": "normal", "disabled": false}
+        ],
+        "trapped": true
+      },
+      {
+        "moves": [
+          {"move": "Protect", "id": "protect", "pp": 14, "maxpp": 16, "target": "self", "disabled": false},
+          {"move": "Psychic", "id": "psychic", "pp": 15, "maxpp": 16, "target": "normal", "disabled": false},
+          {"move": "Dark Pulse", "id": "darkpulse", "pp": 23, "maxpp": 24, "target": "any", "disabled": false},
+          {"move": "Alluring Voice", "id": "alluringvoice", "pp": 16, "maxpp": 16, "target": "normal", "disabled": false}
+        ],
+        "maybeTrapped": true
+      }
+    ],
+    "side": {
+      "name": "spectre99",
+      "id": "p1",
+      "pokemon": [
+        {
+          "ident": "p1: Minun",
+          "details": "Minun, L91, F",
+          "condition": "180/257",
+          "active": true,
+          "stats": {"atk": 125, "def": 143, "spa": 188, "spd": 207, "spe": 225},
+          "moves": ["thunderbolt", "encore", "superfang", "nuzzle"],
+          "baseAbility": "voltabsorb",
+          "item": "",
+          "ability": "voltabsorb",
+          "teraType": "Flying",
+          "terastallized": "Flying"
+        },
+        {
+          "ident": "p1: Meowstic",
+          "details": "Meowstic-F, L89, F",
+          "condition": "106/277",
+          "active": true,
+          "stats": {"atk": 90, "def": 186, "spa": 199, "spd": 195, "spe": 236},
+          "moves": ["protect", "psychic", "darkpulse", "alluringvoice"],
+          "baseAbility": "competitive",
+          "item": "lifeorb",
+          "ability": "competitive",
+          "teraType": "Fairy",
+          "terastallized": ""
+        },
+        {
+          "ident": "p1: Mudsdale",
+          "details": "Mudsdale, L84, F",
+          "condition": "305/305",
+          "active": false,
+          "stats": {"atk": 258, "def": 216, "spa": 141, "spd": 191, "spe": 107},
+          "moves": ["bodypress", "heavyslam", "highhorsepower", "rest"],
+          "baseAbility": "stamina",
+          "item": "chestoberry",
+          "ability": "stamina"
+        },
+        {
+          "ident": "p1: Squawkabilly",
+          "details": "Squawkabilly-Yellow, L91, M",
+          "condition": "297/297",
+          "active": false,
+          "stats": {"atk": 227, "def": 145, "spa": 134, "spd": 145, "spe": 219},
+          "moves": ["doubleedge", "bravebird", "quickattack", "protect"],
+          "baseAbility": "intimidate",
+          "item": "lifeorb",
+          "ability": "intimidate"
+        },
+        {
+          "ident": "p1: Delibird",
+          "details": "Delibird, F",
+          "condition": "0 fnt",
+          "active": false,
+          "fainted": true
+        },
+        {
+          "ident": "p1: Kyurem",
+          "details": "Kyurem, L77",
+          "condition": "319/319",
+          "active": false,
+          "stats": {"atk": 205, "def": 183, "spa": 245, "spd": 183, "spe": 191},
+          "moves": ["glaciate", "protect", "earthpower", "dracometeor"],
+          "baseAbility": "pressure",
+          "item": "lifeorb",
+          "ability": "pressure"
+        }
+      ]
+    }
+  },
+  "stepQueue": [
+    "|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Kyogre",
+    "|-terastallize|p1a: Minun|Flying",
+    "|-start|p2a: Gothitelle|Encore",
+    "|-sideend|p1: spectre99|move: Tailwind"
+  ]
+}

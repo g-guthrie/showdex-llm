@@ -56,6 +56,7 @@ export interface HellodexProps {
   onRequestCalcdex?: (battleId: string) => void;
   onRequestHonkdex?: (instanceId?: string) => void;
   onRequestNotedex?: (instanceId?: string) => void;
+  onRequestLLMdex?: () => void;
   onCloseCalcdex?: (battleId: string) => void;
   onRemoveHonkdex?: (instanceId: string) => void;
   onRemoveNotedex?: (instanceId: string) => void;
@@ -79,6 +80,7 @@ export const Hellodex = ({
   onRequestCalcdex,
   onRequestHonkdex,
   onRequestNotedex,
+  onRequestLLMdex,
   onCloseCalcdex,
   onRemoveHonkdex,
   onRemoveNotedex,
@@ -470,6 +472,21 @@ export const Hellodex = ({
                       />
                     </GradientButton>
                   }
+
+                  {/* LLMdex Button */}
+                  <GradientButton
+                    className={cx(
+                      styles.instanceButton,
+                      styles.newInstanceButton,
+                    )}
+                    display="block"
+                    aria-label="Open LLM Export Panel"
+                    hoverScale={1}
+                    onPress={() => void onRequestLLMdex?.()}
+                  >
+                    <i className="fa fa-robot" />
+                    {' LLMdex'}
+                  </GradientButton>
 
                   {
                     settings?.showBattleRecord &&

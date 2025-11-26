@@ -1,0 +1,139 @@
+/**
+ * @file `LLMExportBox.module.scss`
+ * @since 1.3.0
+ */
+
+@use 'config/colors';
+
+.box {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(colors.$white, 0.15);
+  border-radius: 6px;
+  background: rgba(colors.$white, 0.03);
+
+  &.light {
+    background: rgba(colors.$black, 0.02);
+    border-color: rgba(colors.$black, 0.1);
+  }
+
+  &.copied {
+    border-color: rgba(colors.$green, 0.6);
+    background: rgba(colors.$green, 0.05);
+  }
+
+  &.selected {
+    border-color: rgba(colors.$orange, 0.6);
+    background: rgba(colors.$orange, 0.05);
+  }
+}
+
+// Title row
+.topRow {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 8px 10px 4px;
+  flex-wrap: wrap;
+}
+
+.title {
+  font-weight: 700;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: rgba(colors.$white, 0.9);
+
+  .light & {
+    color: rgba(colors.$black, 0.85);
+  }
+}
+
+.sub {
+  font-size: 10px;
+  color: rgba(colors.$white, 0.5);
+
+  .light & {
+    color: rgba(colors.$black, 0.5);
+  }
+}
+
+// Button row
+.btnRow {
+  display: flex;
+  gap: 6px;
+  padding: 0 10px 8px;
+  flex-wrap: wrap;
+}
+
+// Override Button component styles
+.actionBtn {
+  min-height: 24px !important;
+  padding: 4px 10px !important;
+  font-size: 10px !important;
+  border-radius: 4px !important;
+}
+
+.copyBtn {
+  background: rgba(colors.$blue, 0.2) !important;
+  border-color: rgba(colors.$blue, 0.4) !important;
+
+  &:hover {
+    background: rgba(colors.$blue, 0.3) !important;
+  }
+
+  .copied & {
+    background: rgba(colors.$green, 0.25) !important;
+    border-color: rgba(colors.$green, 0.5) !important;
+  }
+
+  .selected & {
+    background: rgba(colors.$orange, 0.2) !important;
+    border-color: rgba(colors.$orange, 0.4) !important;
+  }
+}
+
+// Scrollable content area
+.body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 0 10px 8px;
+  border-top: 1px solid rgba(colors.$white, 0.08);
+
+  .light & {
+    border-top-color: rgba(colors.$black, 0.06);
+  }
+}
+
+.pre {
+  margin: 0;
+  padding: 8px 0;
+  font-family: 'Fira Code', 'Consolas', 'Monaco', monospace;
+  font-size: 9px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: rgba(colors.$white, 0.85);
+  user-select: text;
+  -webkit-user-select: text;
+
+  .light & {
+    color: rgba(colors.$black, 0.8);
+  }
+}
+
+// Footer stats
+.stats {
+  padding: 4px 10px;
+  font-size: 9px;
+  color: rgba(colors.$white, 0.4);
+  border-top: 1px solid rgba(colors.$white, 0.06);
+  background: rgba(colors.$white, 0.02);
+
+  .light & {
+    color: rgba(colors.$black, 0.4);
+    border-top-color: rgba(colors.$black, 0.05);
+    background: rgba(colors.$black, 0.02);
+  }
+}

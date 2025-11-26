@@ -30,14 +30,16 @@ export const readClipboardText = (): Promise<string> => {
  *
  * * Actually, this is just for completion's sake since `readClipboardText()` exists.
  *   - Calling the aforementioned function works both on Chrome and Firefox, fortunately.
+ * * Returns null if clipboard API is unavailable (caller should handle fallback).
  *
  * @since 1.0.7
  */
 export const writeClipboardText = (
   data: string,
-): Promise<void> => {
-  if (typeof navigator === 'undefined') {
-    return;
+): Promise<void> | null => {
+  // Check if clipboard API is available
+  if (typeof navigator === 'undefined' || !navigator.clipboard?.writeText) {
+    return null;
   }
 
   return navigator.clipboard.writeText(data);

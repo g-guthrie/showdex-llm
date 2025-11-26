@@ -4,6 +4,8 @@ export * from './CalcdexErrorBoundary';
 export * from './CalcdexPokeContext';
 export * from './CloseButton';
 export * from './FieldCalc';
+export * from './LLMExportBox';
+export * from './LLMExportPanel';
 export * from './PlayerCalc';
 export * from './PlayerInfo';
 export * from './PlayerPiconButton';

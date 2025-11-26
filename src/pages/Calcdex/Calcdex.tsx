@@ -12,6 +12,7 @@ import { MemberIcon } from '@showdex/components/app';
 import {
   CloseButton,
   FieldCalc,
+  LLMExportPanel,
   PlayerCalc,
   useCalcdexContext,
   useCalcdexSize,
@@ -196,6 +197,12 @@ export const Calcdex = ({
             onPress={onCloseOverlay}
           />
         }
+
+        {/* LLM Export Panel - Live updating battle state for AI analysis */}
+        <LLMExportPanel
+          state={state}
+          defaultCollapsed={false}
+        />
 
         <PiconRackSortableContext playerKey={topKey}>
           <PlayerCalc

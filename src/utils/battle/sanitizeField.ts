@@ -59,17 +59,11 @@ export const sanitizeField = (
     weather: WeatherMap[weather] || null,
     terrain: PseudoWeatherMap[pseudoWeatherName] || null,
 
+    // Field conditions from pseudoWeather array
+    // Note: isTrickRoom, isMagicRoom, isWonderRoom, isGravity are part of SmogonState.Field interface
     isMagicRoom: pseudoWeatherMoveNames.includes('magicroom'),
     isWonderRoom: pseudoWeatherMoveNames.includes('wonderroom'),
     isGravity: pseudoWeatherMoveNames.includes('gravity'),
-
-    // attackerSide: !ignoreP1Side
-    //   ? sanitizePlayerSide(gen, battleP1, stateP1)
-    //   : null,
-
-    // defenderSide: !ignoreP2Side
-    //   ? sanitizePlayerSide(gen, battleP2, stateP2)
-    //   : null,
 
     // update (2023/01/23): attackerSide and defenderSide are now dynamically assigned when Smogon.Field
     // is instantiated in createSmogonField(); the CalcdexPlayerSide's are now directly attached to each
@@ -78,15 +72,9 @@ export const sanitizeField = (
     defenderSide: null,
   };
 
-  // in case this is spread with an existing field,
-  // we don't want to overwrite the existing side if falsy
-  // if (!sanitizedField.attackerSide) {
-  //   delete sanitizedField.attackerSide;
-  // }
-
-  // if (!sanitizedField.defenderSide) {
-  //   delete sanitizedField.defenderSide;
-  // }
+  // Set isTrickRoom separately since it may not be in the explicit CalcdexBattleField type
+  // but is inherited from SmogonState.Field
+  (sanitizedField as unknown as { isTrickRoom: boolean }).isTrickRoom = pseudoWeatherMoveNames.includes('trickroom');
 
   return sanitizedField;
 };

@@ -14,6 +14,8 @@ import {
   HellodexPreactBootstrapper,
   HonkdexClassicBootstrapper,
   HonkdexPreactBootstrapper,
+  LLMdexClassicBootstrapper,
+  LLMdexPreactBootstrapper,
   NotedexClassicBootstrapper,
   NotedexPreactBootstrapper,
   TeamdexClassicBootstrapper,
@@ -85,6 +87,7 @@ void (async () => {
       BootdexManager.register('hellodex', HellodexPreactBootstrapper);
       BootdexManager.register('honkdex', HonkdexPreactBootstrapper);
       BootdexManager.register('notedex', NotedexPreactBootstrapper);
+      BootdexManager.register('llmdex', LLMdexPreactBootstrapper);
 
       await BootdexPreactAdapter.run();
       new CalcdexPreactBootstrapper().run();
@@ -92,6 +95,7 @@ void (async () => {
       new HellodexPreactBootstrapper().run();
       new HonkdexPreactBootstrapper().run();
       new NotedexPreactBootstrapper().run();
+      new LLMdexPreactBootstrapper().run();
 
       break;
     }
@@ -101,6 +105,7 @@ void (async () => {
       BootdexManager.register('hellodex', HellodexClassicBootstrapper);
       BootdexManager.register('honkdex', HonkdexClassicBootstrapper);
       BootdexManager.register('notedex', NotedexClassicBootstrapper);
+      BootdexManager.register('llmdex', LLMdexClassicBootstrapper);
       BootdexClassicAdapter.receiverFactory = (roomId) => () => void new CalcdexClassicBootstrapper(roomId).run();
 
       await BootdexClassicAdapter.run();
@@ -108,6 +113,7 @@ void (async () => {
       new HellodexClassicBootstrapper().run();
       new HonkdexClassicBootstrapper().run();
       new NotedexClassicBootstrapper().run();
+      new LLMdexClassicBootstrapper().run();
 
       break;
     }
